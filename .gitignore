@@ -1,0 +1,5 @@
+.env
+.auth/
+out/
+node_modules/
+recordings/

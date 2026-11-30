@@ -1,0 +1,14 @@
+{
+  "name": "qa",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "login": "node src/login.mjs",
+    "accounts": "node src/accounts.mjs",
+    "record": "node src/record.mjs",
+    "replay": "node src/replay.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.65.1"
+  }
+}
