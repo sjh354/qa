@@ -3,7 +3,7 @@ import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { chmod, mkdir, rm, writeFile } from 'node:fs/promises';
 import readline from 'node:readline/promises';
-import { saveAccount, toUrl } from './auth.mjs';
+import { saveAccount, siteState, toUrl } from './auth.mjs';
 
 const [target, name = 'default'] = process.argv.slice(2);
 if (!target || !/^[\w-]+$/.test(name)) {
@@ -48,14 +48,7 @@ try {
   const state = await context.storageState({ indexedDB: true });
   await context.close();
 
-  const ownCookie = (c) => {
-    const domain = c.domain.replace(/^\./, '');
-    return base.hostname === domain || base.hostname.endsWith(`.${domain}`);
-  };
-  saved = {
-    cookies: state.cookies.filter(ownCookie),
-    origins: state.origins.filter((o) => o.origin === base.origin),
-  };
+  saved = siteState(state, base);
   account = await saveAccount(base, name, saved);
 } finally {
   if (proc.exitCode === null) {

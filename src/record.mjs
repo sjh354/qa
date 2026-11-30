@@ -2,6 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { chmod, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { findAccount, printAccounts, toUrl } from './auth.mjs';
+import { extractResponses } from './extract.mjs';
 import { fixRecording } from './fix-recording.mjs';
 
 const [name, target, start] = process.argv.slice(2);
@@ -46,4 +47,5 @@ await writeFile(spec, fixRecording(await readFile(spec, 'utf8')));
 if (existsSync(har)) await chmod(har, 0o600);
 
 console.log(`저장: ${spec}, ${har}`);
+if (existsSync(har)) console.log(`추출: ${dir}/responses.json (JSON 응답 ${await extractResponses(dir)}개)`);
 console.log(`재현: npm run replay ${name}`);

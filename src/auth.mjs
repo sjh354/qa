@@ -17,6 +17,24 @@ export async function findAccount(no) {
   return (await readAccounts()).find((a) => String(a.no) === String(no));
 }
 
+export function siteState(state, url) {
+  const ownCookie = (c) => {
+    const domain = c.domain.replace(/^\./, '');
+    return url.hostname === domain || url.hostname.endsWith(`.${domain}`);
+  };
+  return {
+    cookies: state.cookies.filter(ownCookie),
+    origins: state.origins.filter((o) => o.origin === url.origin),
+  };
+}
+
+export async function updateState(context, file) {
+  const account = (await readAccounts()).find((a) => a.file === file);
+  if (!account) return;
+  const state = siteState(await context.storageState({ indexedDB: true }), new URL(account.url));
+  await writeFile(file, JSON.stringify(state, null, 2), { mode: 0o600 });
+}
+
 export async function saveAccount(url, name, state) {
   const accounts = await readAccounts();
   const site = url.host;

@@ -6,7 +6,8 @@
     "login": "node src/login.mjs",
     "accounts": "node src/accounts.mjs",
     "record": "node src/record.mjs",
-    "replay": "node src/replay.mjs"
+    "replay": "node src/replay.mjs",
+    "extract": "node src/extract.mjs"
   },
   "dependencies": {
     "playwright": "1.65.1"
